@@ -1,0 +1,86 @@
+# 実行時にプロジェクトの .agent-workflow/runs/<topic>.yaml 等へコピーする。
+# 既存の同等記録があれば対応づけて再利用し、二重管理しない。
+# 未実行・未承認のテンプレート。実際の依頼・対象版・根拠を記入する。
+schema_version: 1
+workflow: feature-development
+topic: null
+repositories: [] # 各要素: {path, worktree, base, version, role}。対象版と比較ベースを実際に記入。
+request:
+  description: null
+  scope: null
+  # 調査のみならrequirements、設計レビューまでならhuman-review等へ変更する。
+  stop_after: null
+  completed: false
+stage: requirements
+status: running
+current_task_id: null
+artifacts: [] # 各要素: {path, version, role}。未コミットはハッシュ等で版を特定。
+approvals:
+  requirements:
+    confirmed: false
+    scope: null
+    evidence: null
+    artifact_versions: []
+    recorded_at: null
+  design:
+    confirmed: false
+    scope: null
+    evidence: null
+    artifact_versions: []
+    recorded_at: null
+  implementation:
+    granted: false
+    scope: null
+    evidence: null
+    artifact_versions: []
+    recorded_at: null
+  canonical_changes: [] # 共通仕様の変更が必要な場合の対象差分と承認根拠。
+reviews:
+  document:
+    path: null
+    verdict: null
+    artifact_versions: []
+    scope: null
+    formal_check:
+      tool: null # tla+ (tlc) / not-applicable
+      status: null # passed / failed / blocked / not-run / not-applicable
+      model_path: null
+      invariants: []
+      assumptions: [] # code-reviewへ引き継ぐ実装前提
+  human:
+    # not-started / in-review / changes-requested / approved
+    # AIレビューpassだけでapprovedにしない。回答待ちはstatus=awaiting-user。
+    status: not-started
+    artifact_versions: []
+    presented_scenarios: [] # 実際に提示したシナリオIDとExamplesのケースID。
+    confirmed_scenarios: [] # 人が確認した版・ID・ケース。部分確認を全体へ広げない。
+    outstanding_findings: [] # 指摘ID・対象・内容・修正/再提示・人の確認状態。
+    rounds: [] # 各回の提示版/範囲、回答、指摘、修正差分、再提示、確認済み範囲。
+  code:
+    path: null
+    verdict: null
+    artifact_versions: []
+    scope: null
+    reviewers: [] # 各要素: {id, mode, verdict}。複数独立サブエージェント構成と各体判定。
+    priority_summary: {p0: 0, p1: 0, p2: 0, p3: 0}
+scope_check:
+  path: null # 全論理変更と要件・BDDまたは必要な補助実装の理由の対応表。
+  artifact_versions: []
+  verdict: null
+  outstanding_findings: [] # 不要実装・承認範囲超過・必要性未判断の残件。
+task_verifications: [] # 各要素: {task_id, artifact_versions, scope, environment, verdict, evidence, outstanding_required_items}
+verification:
+  path: null
+  kind: null # task / final。タスク証拠はtask_verifications・履歴にも保持。
+  verdict: null
+  artifact_versions: []
+  scope: null
+  outstanding_required_items: [] # 空欄から充足を推測せず、必須範囲を照合する。
+blocker: null # 原因・対象タスク/ケース・必要な対応・再開条件。
+pending_question: null # 実際に提示した質問・確認対象・回答待ちの根拠。
+retry:
+  problem: null
+  consecutive_no_progress: 0 # 人のレビュー待ちは停滞回数に数えない。
+next_action: null
+updated_at: null # 日時とタイムゾーン。
+history: [] # 各要素: {at, stage, event, evidence, next_action}
